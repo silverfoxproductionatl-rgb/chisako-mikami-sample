@@ -30,7 +30,9 @@ const IMG = {
   'video|2024.11.11': 'mv_dasei_short', 'video|2024.10.12': 'mv_joker', 'video|2024.2.15': 'mv_kyokai', 'video|2023.10.5': 'mv_nine', 'video|2022.12.6': 'mv_break',
   'media|2023.10.1': 'chilling'
 };
-const COVER = new Set(['cover_0723', 'redburn']);
+const COVER = new Set(['cover_0723', 'redburn', 'fb_1', 'fb_2', 'fb_3']);
+const FB = ['fb_1', 'fb_3', 'fb_2'];
+const TILE_IMG = { news: 'fb_3', profile: 'fb_1', release: 'ep_aor', live: 'dod_0523', video: 'mv_joker', media: 'cover_0723' };
 const PAGES = ['news', 'profile', 'release', 'live', 'video', 'media', 'contact'];
 const T = {
   jp: {
@@ -171,7 +173,8 @@ function hueOf(tag) { let h = 0; for (const c of tag) h = (h * 31 + c.charCodeAt
 
 function card(item, lang, group, t, cat, prOverride) {
   const c = item[lang];
-  const imgKey = IMG[(cat || group) + '|' + item.d];
+  let imgKey = IMG[(cat || group) + '|' + item.d];
+  if (!imgKey) { let hs = 0; for (const ch of item.d + (cat || group)) hs = (hs * 31 + ch.charCodeAt(0)) >>> 0; imgKey = FB[hs % FB.length]; }
   const [y, m, d] = item.d.split('.');
   const hue = hueOf(item.tag);
   const url = item.jp.url;
@@ -240,7 +243,7 @@ function homePage(lang) {
   const p = '../'.repeat(lang === 'en' ? 1 : 0);
   const news = data.news.map((i) => card(i, lang, 'home-news', t, 'news', p)).join('');
   const tiles = ['news', 'profile', 'release', 'live', 'video', 'media'].map((k, i) =>
-    `<li class="tile tile--${i + 1}"><a href="${p}${pagePath(lang, k)}"><span class="tile__n">0${i + 1}</span><span class="tile__t">${t.nav[k]}</span><span class="tile__s">${esc(t.tileText[k])}</span></a></li>`).join('');
+    `<li class="tile"><a href="${p}${pagePath(lang, k)}" style="--tb:url('img/${TILE_IMG[k]}.webp')"><span class="tile__n">0${i + 1}</span><span class="tile__t">${t.nav[k]}</span><span class="tile__s">${esc(t.tileText[k])}</span></a></li>`).join('');
   const body = `<section class="hero"><div class="hero__in">
 <p class="kicker">sayuras / fra-foa</p>
 <h1 class="hero__title"><span>CHISAKO</span><span>MIKAMI</span></h1>
