@@ -1,7 +1,7 @@
 /* Apple style variant. Light theme, system type, large rounded cards, soft shadows. Loaded after style.css. */
 :root{
   --bg:#fbfbfd; --bg2:#ffffff; --ink:#1d1d1f; --mute:#6e6e73; --line:rgba(0,0,0,.1);
-  --red:#0071e3; --red2:#0066cc; --paper:#fff;
+  --red:#7a1b34; --red2:#5f1428; --paper:#fff;
   --nav-h:52px; --gap:20px; --r:22px;
   --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif;
@@ -16,6 +16,7 @@ body{font-size:17px;line-height:1.6;letter-spacing:-.003em}
 .nav__menu a[aria-current=page]{color:var(--ink);font-weight:600}
 .nav__cta a,.nav__cta a[aria-current=page]{background:var(--red);color:#fff;border-radius:99px;padding:6px 16px;font-weight:500}
 .nav__cta a:hover{background:var(--red2)}
+.btn:hover{color:#fff}
 .nav__lang{font-size:13px;letter-spacing:0;border-color:rgba(0,0,0,.2)}
 .nav__lang:hover{color:var(--red);border-color:var(--red)}
 .nav__burger{color:var(--ink)}
